@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>TikTok Space</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #090711;
+    --card: #151020;
+    --purple: #9147ff;
+    --light: #c29aff;
+    --text: #ffffff;
+    --muted: #9991a9;
+    --border: #30243f;
+    --success: #78e0a1;
+    --error: #ff8585;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 19px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span,
+.hero h1 span {
+    color: var(--light);
+}
+
+.status {
+    font-size: 10px;
+    color: var(--light);
+    background: #241832;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 50px auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero-icon {
+    font-size: 43px;
+    color: var(--light);
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 17px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 35px #00000030;
+}
+
+.card-title {
+    font-size: 16px;
+    margin-bottom: 17px;
+}
+
+.input-box {
+    display: flex;
+    gap: 9px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #0c0913;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: var(--purple);
+}
+
+input::placeholder {
+    color: #71697d;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:focus-visible,
+.history-item:focus-visible {
+    outline: 2px solid var(--light);
+    outline-offset: 3px;
+}
+
+.primary {
+    padding: 14px 18px;
+    background: var(--purple);
+    color: white;
+    border-radius: 9px;
+}
+
+.secondary {
+    padding: 12px 15px;
+    background: #292036;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 9px;
+}
+
+.paste-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.message {
+    font-size: 12px;
+    margin-top: 15px;
+    color: var(--light);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.message.success {
+    color: var(--success);
+}
+
+.message.error {
+    color: var(--error);
+}
+
+.preview {
+    display: none;
+    margin-top: 25px;
+}
+
+.preview h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+#cover { display: block; width: 200px; max-width: 100%; margin: 0 auto; border-radius: 12px; }
+.downloads { display: grid; gap: 9px; margin-top: 15px; }
+.downloads a { background: var(--purple); color: #fff; padding: 14px; border-radius: 9px; text-align: center; text-decoration: none; font-size: 13px; font-weight: bold; }
+
+.video-url {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.open-btn {
+    background: #7135c9;
+    color: white;
+}
+
+.copy-btn {
+    background: #292036;
+    color: white;
+    border: 1px solid var(--border);
+}
+
+.info {
+    margin-top: 15px;
+    background: #21172e;
+    color: #c4a4ef;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.history-header h2 {
+    font-size: 16px;
+}
+
+.clear-btn {
+    color: var(--light);
+    background: transparent;
+    font-size: 12px;
+}
+
+.history-list {
+    list-style: none;
+}
+
+.history-list li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.history-item {
+    cursor: pointer;
+}
+
+.history-item:active {
+    color: white;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid var(--border);
+    color: #71697d;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 35px auto;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .input-box {
+        flex-direction: column;
+    }
+
+    .primary {
+        width: 100%;
+    }
+
+    .card {
+        padding: 19px;
+    }
+}
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.menu button { background: var(--card); border: 1px solid var(--border); color: #fff; border-radius: 15px; padding: 20px 10px; font-size: 13px; }
+.menu button.aktif { border-color: var(--purple); background: #241832; }
+[hidden] { display: none !important; }
+#cara { font-size: 13px; line-height: 2; padding-left: 40px; }
+body { background: radial-gradient(ellipse at top, #24104a, var(--bg) 60%) fixed; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1.5px 1.5px at 120px 80px, #c29aff, transparent), radial-gradient(1px 1px at 70px 150px, #fff9, transparent);
+  background-size: 170px 190px; animation: kedip 4s ease-in-out infinite alternate; }
+.menu { gap: 16px; }
+.menu button { min-height: 150px; border-radius: 24px; font-size: 15px; box-shadow: 0 16px 30px #9147ff33; animation: apung 3.5s ease-in-out infinite; }
+.menu button:nth-child(2) { animation-delay: -1.7s; }
+.menu button span { display: block; font-size: 42px; margin-bottom: 12px; }
+.menu button.aktif { box-shadow: 0 0 26px #9147ff99; }
+@keyframes apung { 50% { transform: translateY(-10px); } }
+@keyframes kedip { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body::before, .menu button { animation: none; } }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TIKTOK <span>SPACE</span></div>
+    <div class="status">● VERSION 3.1</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">✦</div>
+        <h1>Welcome to <span>TikTok Space</span></h1>
+        <p>
+            Your simple space to download TikTok videos without watermark.
+            <br>
+            Paste your video link and get started.
+        </p>
+    </section>
+
+    <nav class="menu" id="menu">
+        <button type="button" data-mode="video" class="aktif"><span>🚀</span>Unduh Video</button>
+        <button type="button" data-mode="preset"><span>🪐</span>Cari Preset AM</button>
+    </nav>
+
+    <section class="card" id="alat">
+        <h2 class="card-title" id="judul">Unduh Video</h2>
+
+        <div class="input-box">
+            <input
+                type="text"
+                id="videoLink"
+                placeholder="Paste TikTok video link here..."
+                autocomplete="url"
+                inputmode="url"
+                aria-label="TikTok video link"
+            >
+            <button class="primary" id="checkButton" type="button">
+                Download
+            </button>
+        </div>
+
+        <div class="paste-row">
+            <button class="secondary" id="pasteButton" type="button">
+                + Paste Link
+            </button>
+        </div>
+
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+
+        <div class="preview" id="preview">
+            <img id="cover" alt="Sampul video">
+            <div class="video-url" id="caption"></div>
+            <div class="downloads" id="downloads"></div>
+            <div class="info">Unduh hanya video milikmu atau yang sudah diizinkan pembuatnya.</div>
+        </div>
+    </section>
+
+    <section class="card" id="cara" hidden>
+        <ol>
+            <li>Buka TikTok, tekan Bagikan lalu Salin tautan.</li>
+            <li>Pilih kotak fitur di atas.</li>
+            <li>Tempel link, lalu tekan tombolnya.</li>
+        </ol>
+    </section>
+
+    <div id="presetHasil" class="card" hidden></div>
+
+    <section class="card" id="riwayat">
+        <div class="history-header">
+            <h2>History</h2>
+            <button class="clear-btn" id="clearButton" type="button">
+                Clear All
+            </button>
+        </div>
+
+        <ul class="history-list" id="historyList"></ul>
+    </section>
+
+</main>
+
+<footer>
+    TIKTOK SPACE © 2026
+    <br>
+    Made for a better video experience.
+</footer>
+
+<script>
+"use strict";
+
+/* =========================
+   GLOBAL STATE
+========================= */
+
+const HISTORY_KEY = "tiktokHistory";
+const MAX_HISTORY = 10;
+
+/* =========================
+   HTML ELEMENTS
+========================= */
+
+const input = document.getElementById("videoLink");
+const message = document.getElementById("message");
+const preview = document.getElementById("preview");
+const player = document.getElementById("videoPlayer");
+const previewUrl = document.getElementById("previewUrl");
+const historyList = document.getElementById("historyList");
+
+/* =========================
+   MESSAGE HELPER
+========================= */
+
+function showMessage(text, type = "") {
+    message.textContent = text;
+    message.className = "message";
+
+    if (type) {
+        message.classList.add(type);
+    }
+}
+
+function normalize(text) {
+    // Ambil link dari teks "Bagikan" TikTok.
+    const found = text.match(/(?:https?:\/\/)?(?:[\w-]+\.)?tiktok\.com\/\S+/i);
+    if (!found) return "";
+    return /^https?:/i.test(found[0]) ? found[0] : "https://" + found[0];
+}
+
+function addButton(label, link, type, i) {
+    const a = document.createElement("a");
+    a.textContent = label;
+    a.href = "/api/tiktok?" + new URLSearchParams({ url: link, type, ...(i !== undefined && { i }) });
+    a.setAttribute("download", "");
+    document.getElementById("downloads").appendChild(a);
+}
+
+let busy = false;
+let mode = "video";
+const $ = id => document.getElementById(id);
+
+function pilih(m) {
+    if (busy) return;
+    mode = m;
+    document.querySelectorAll("#menu button").forEach(b => b.classList.toggle("aktif", b.dataset.mode === m));
+    $("alat").hidden = m === "riwayat" || m === "cara";
+        $("cara").hidden = m !== "cara";
+    $("presetHasil").hidden = true;
+    preview.style.display = "none";
+    showMessage("");
+    $("judul").textContent = { video: "Unduh Video", preset: "Cari Preset AM", mp3: "Unduh MP3", foto: "Unduh Foto" }[m] || "";
+    $("checkButton").textContent = m === "preset" ? "Cari" : "Download";
+}
+document.querySelectorAll("#menu button").forEach(b => b.addEventListener("click", () => pilih(b.dataset.mode)));
+
+async function cariPreset(link) {
+    const box = $("presetHasil");
+    box.hidden = true;
+    busy = true;
+    showMessage("Sedang mencari di komentar, tunggu ya...");
+    try {
+        const res = await fetch("/api/preset?url=" + encodeURIComponent(link));
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        box.replaceChildren(...data.links.map(u => {
+            const a = document.createElement("a");
+            a.href = u;
+            a.textContent = u;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.style.cssText = "display:block;color:#c29aff;padding:8px 0;overflow-wrap:anywhere";
+            return a;
+        }));
+        box.hidden = !data.links.length;
+        showMessage(data.links.length
+            ? "✓ Link preset ketemu!"
+            : "Tidak ketemu link preset (" + data.dicek + " komentar dicek).",
+            data.links.length ? "success" : "error");
+        saveHistory(link);
+    } catch (error) {
+        showMessage(error instanceof SyntaxError || error instanceof TypeError
+            ? "Server tidak terjangkau." : error.message, "error");
+    } finally {
+        busy = false;
+    }
+}
+
+async function checkLink() {
+    if (busy) return;
+    const link = normalize(input.value);
+    preview.style.display = "none";
+
+    if (!link) {
+        showMessage("Masukkan link TikTok yang benar.", "error");
+        return;
+    }
+
+    if (mode === "preset") return cariPreset(link);
+
+    busy = true;
+    showMessage("Sedang mengambil video...");
+
+    try {
+        const res = await fetch("/api/tiktok?url=" + encodeURIComponent(link));
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        document.getElementById("cover").src = data.cover;
+        document.getElementById("caption").textContent = "@" + data.author + " · " + data.title;
+        document.getElementById("downloads").replaceChildren();
+
+        if (data.images) {
+            for (let i = 0; i < data.images; i++) addButton("Unduh Foto " + (i + 1), link, "img", i);
+        } else {
+            addButton("Unduh MP4 (tanpa watermark)", link, "mp4");
+            if (data.hd) addButton("Unduh MP4 HD", link, "hd");
+        }
+        if (data.music) addButton("Unduh MP3", link, "mp3");
+
+        if (!document.getElementById("downloads").children.length)
+            throw new Error(mode === "foto" ? "Link ini bukan postingan foto." : "File tidak tersedia.");
+
+        preview.style.display = "block";
+        showMessage("✓ Siap diunduh!", "success");
+        saveHistory(link);
+    } catch (error) {
+        showMessage(error instanceof SyntaxError || error instanceof TypeError
+            ? "Server unduhan belum aktif atau tidak terjangkau."
+            : error.message, "error");
+    } finally {
+        busy = false;
+    }
+}
+
+/* =========================
+   PASTE LINK
+========================= */
+
+async function pasteLink() {
+    try {
+        if (!navigator.clipboard) {
+            throw new Error("Clipboard tidak tersedia");
+        }
+
+        const text = await navigator.clipboard.readText();
+
+        if (!text.trim()) {
+            showMessage("Clipboard kosong.", "error");
+            return;
+        }
+
+        input.value = text.trim();
+        checkLink();
+
+    } catch (error) {
+        showMessage(
+            "Clipboard tidak bisa diakses. Silakan tempel link secara manual.",
+            "error"
+        );
+    }
+}
+
+/* =========================
+   HISTORY STORAGE
+========================= */
+
+function getHistory() {
+    try {
+        const stored = localStorage.getItem(HISTORY_KEY);
+
+        if (!stored) return [];
+
+        const parsed = JSON.parse(stored);
+
+        return Array.isArray(parsed)
+            ? parsed.filter(item => typeof item === "string")
+            : [];
+
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveHistory(link) {
+    let history = getHistory();
+
+    // Hindari tautan duplikat.
+    history = history.filter(item => item !== link);
+
+    // Tautan terbaru berada di paling atas.
+    history.unshift(link);
+
+    // Maksimal 10 riwayat.
+    history = history.slice(0, MAX_HISTORY);
+
+    try {
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(history)
+        );
+    } catch (error) {
+        showMessage(
+            "Link dikenali, tetapi riwayat tidak bisa disimpan browser.",
+            "error"
+        );
+    }
+
+    showHistory();
+}
+
+/* =========================
+   DISPLAY HISTORY
+========================= */
+
+function showHistory() {
+    const history = getHistory();
+
+    historyList.replaceChildren();
+
+    if (history.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "Belum ada riwayat pemeriksaan.";
+        historyList.appendChild(empty);
+        return;
+    }
+
+    history.forEach(link => {
+        const li = document.createElement("li");
+
+        li.className = "history-item";
+        li.textContent = "✦ " + link;
+        li.tabIndex = 0;
+        li.setAttribute("role", "button");
+        li.setAttribute("aria-label", "Buka riwayat " + link);
+
+        function openHistoryItem() {
+            pilih("video");
+            input.value = link;
+            checkLink();
+        }
+
+        li.addEventListener("click", openHistoryItem);
+
+        li.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openHistoryItem();
+            }
+        });
+
+        historyList.appendChild(li);
+    });
+}
+
+/* =========================
+   CLEAR HISTORY
+========================= */
+
+function clearHistory() {
+    try {
+        localStorage.removeItem(HISTORY_KEY);
+        showHistory();
+        showMessage("✓ Riwayat berhasil dihapus.", "success");
+
+    } catch (error) {
+        showMessage("Riwayat gagal dihapus.", "error");
+    }
+}
+
+/* =========================
+   BUTTON EVENTS
+========================= */
+
+document.getElementById("checkButton")
+    .addEventListener("click", checkLink);
+
+document.getElementById("pasteButton")
+    .addEventListener("click", pasteLink);
+
+document.getElementById("clearButton")
+    .addEventListener("click", clearHistory);
+
+// Tekan Enter untuk memeriksa link.
+input.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        checkLink();
+    }
+});
+
+/* =========================
+   INITIALIZE
+========================= */
+
+showHistory();
+</script>
+
+</body>
+</html>
